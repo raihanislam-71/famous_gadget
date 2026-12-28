@@ -8,6 +8,7 @@ import '../../controllers/theme_controller.dart';
 import '../navigation/app_navigation.dart';
 import '../navigation/web_site_header.dart';
 import '../utils/assets_path.dart';
+import '../widgets/mouse_drag_scroll_behavior.dart';
 import '../widgets/product_card.dart';
 import 'widgets/home_banner_slider.dart';
 import 'widgets/horizontal_category_list_view.dart';
@@ -151,12 +152,15 @@ class HomeScreen extends StatelessWidget {
 
         return SizedBox(
           height: 310,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: products.length,
-            itemBuilder: (context, index) =>
-                ProductCard(product: products[index], width: cardWidth),
-            separatorBuilder: (_, _) => const SizedBox(width: 12),
+          child: ScrollConfiguration(
+            behavior: const MouseDragScrollBehavior(),
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: products.length,
+              itemBuilder: (context, index) =>
+                  ProductCard(product: products[index], width: cardWidth),
+              separatorBuilder: (_, _) => const SizedBox(width: 12),
+            ),
           ),
         );
       },
