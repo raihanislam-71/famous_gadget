@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../models/product.dart';
+import '../../../widgets/mouse_drag_scroll_behavior.dart';
 import '../../../widgets/product_card.dart';
 import 'web_category_card.dart';
 import 'web_section_layout.dart';
@@ -31,16 +32,19 @@ class WebCategorySection extends StatelessWidget {
             const SizedBox(height: 8),
             SizedBox(
               height: 142,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: categories.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 4),
-                itemBuilder: (context, index) {
-                  return SizedBox(
-                    width: 132,
-                    child: WebCategoryCard(category: categories[index]),
-                  );
-                },
+              child: ScrollConfiguration(
+                behavior: const MouseDragScrollBehavior(),
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: categories.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 4),
+                  itemBuilder: (context, index) {
+                    return SizedBox(
+                      width: 132,
+                      child: WebCategoryCard(category: categories[index]),
+                    );
+                  },
+                ),
               ),
             ),
           ],

@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../../models/product.dart';
+import '../../models/product_catalog.dart';
 import '../navigation/app_navigation.dart';
 import '../widgets/product_card.dart';
 
@@ -68,7 +68,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
   Widget build(BuildContext context) {
     final isWeb = kIsWeb && MediaQuery.sizeOf(context).width >= 1100;
     final theme = Theme.of(context);
-    final products = Product.demoProducts.where((product) {
+    final products = ProductCatalog.searchableProducts.where((product) {
       return product.name.toLowerCase().contains(
         _searchQuery.trim().toLowerCase(),
       );
